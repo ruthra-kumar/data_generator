@@ -172,11 +172,13 @@ class DataGenerator(Document):
 		frappe.enqueue_task(
 			method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_si",
 			doc=self,
+			task_name="Generating Sales Invoice",
 		)
 		# Payment Entry
 		frappe.enqueue_task(
 			method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_pe",
 			doc=self,
+			task_name="Generating Payment",
 		)
 
 
