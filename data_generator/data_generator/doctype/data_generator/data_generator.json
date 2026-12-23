@@ -8,6 +8,7 @@
   "transactions_tab",
   "generate_sales_invoice",
   "generate_payment_entry",
+  "generate_todo",
   "master_data_tab",
   "customer",
   "section_break_egru",
@@ -75,13 +76,19 @@
    "fieldname": "master_data_tab",
    "fieldtype": "Tab Break",
    "label": "Master Data"
+  },
+  {
+   "default": "0",
+   "fieldname": "generate_todo",
+   "fieldtype": "Check",
+   "label": "Generate ToDo"
   }
  ],
  "grid_page_length": 50,
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-23 10:26:28.130671",
+ "modified": "2026-12-23 14:42:05.808544",
  "modified_by": "Administrator",
  "module": "Data Generator",
  "name": "Data Generator",

@@ -20,6 +20,7 @@ class DataGenerator(Document):
 		customer: DF.Table[GeneratorItem]
 		generate_payment_entry: DF.Check
 		generate_sales_invoice: DF.Check
+		generate_todo: DF.Check
 		item: DF.Table[GeneratorItem]
 		supplier: DF.Table[GeneratorItem]
 	# end: auto-generated types
@@ -166,10 +167,19 @@ class DataGenerator(Document):
 		frappe.db.commit()
 
 
+	def make_100_todo(self):
+		for x in range(100):
+			d=frappe.new_doc("ToDo")
+			d.description = f"{x}"
+			d.save()
+			self.update_stage(f"Making todo {d.name}")
+
+		self.update_stage("Committing...")
+		frappe.db.commit()
+
 	@frappe.whitelist()
 	def generate(self):
 		self.generate_masters()
-
 
 		# Sales Invoice
 		if self.generate_sales_invoice:
@@ -187,6 +197,14 @@ class DataGenerator(Document):
 				task_name="Generating Payment",
 			)
 
+		# todo
+		if self.generate_todo:
+			frappe.enqueue_task(
+				method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_todo",
+				doc=self,
+				task_name="Generating Todo",
+			)
+
 
 def make_100_batches_of_si(doc):
 	for x in range(100):
@@ -195,3 +213,7 @@ def make_100_batches_of_si(doc):
 def make_100_batches_of_pe(doc):
 	for x in range(100):
 		doc.make_100_payment_entry()
+
+def make_100_batches_of_todo(doc):
+	for x in range(100):
+		doc.make_100_todo()
