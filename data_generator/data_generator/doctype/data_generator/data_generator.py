@@ -18,6 +18,8 @@ class DataGenerator(Document):
 
 		cost_center: DF.Table[GeneratorItem]
 		customer: DF.Table[GeneratorItem]
+		generate_payment_entry: DF.Check
+		generate_sales_invoice: DF.Check
 		item: DF.Table[GeneratorItem]
 		supplier: DF.Table[GeneratorItem]
 	# end: auto-generated types
@@ -168,18 +170,22 @@ class DataGenerator(Document):
 	def generate(self):
 		self.generate_masters()
 
+
 		# Sales Invoice
-		frappe.enqueue_task(
-			method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_si",
-			doc=self,
-			task_name="Generating Sales Invoice",
-		)
+		if self.generate_sales_invoice:
+			frappe.enqueue_task(
+				method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_si",
+				doc=self,
+				task_name="Generating Sales Invoice",
+			)
+
 		# Payment Entry
-		frappe.enqueue_task(
-			method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_pe",
-			doc=self,
-			task_name="Generating Payment",
-		)
+		if self.generate_payment_entry:
+			frappe.enqueue_task(
+				method="data_generator.data_generator.doctype.data_generator.data_generator.make_100_batches_of_pe",
+				doc=self,
+				task_name="Generating Payment",
+			)
 
 
 def make_100_batches_of_si(doc):

@@ -5,6 +5,10 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "transactions_tab",
+  "generate_sales_invoice",
+  "generate_payment_entry",
+  "master_data_tab",
   "customer",
   "section_break_egru",
   "supplier",
@@ -49,13 +53,35 @@
    "fieldtype": "Table",
    "label": "Cost Center",
    "options": "Generator Item"
+  },
+  {
+   "fieldname": "transactions_tab",
+   "fieldtype": "Tab Break",
+   "label": "Transactions"
+  },
+  {
+   "default": "0",
+   "fieldname": "generate_sales_invoice",
+   "fieldtype": "Check",
+   "label": "Generate Sales Invoice"
+  },
+  {
+   "default": "0",
+   "fieldname": "generate_payment_entry",
+   "fieldtype": "Check",
+   "label": "Generate Payment Entry"
+  },
+  {
+   "fieldname": "master_data_tab",
+   "fieldtype": "Tab Break",
+   "label": "Master Data"
   }
  ],
  "grid_page_length": 50,
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-10-30 11:32:49.118531",
+ "modified": "2026-12-23 10:26:28.130671",
  "modified_by": "Administrator",
  "module": "Data Generator",
  "name": "Data Generator",
