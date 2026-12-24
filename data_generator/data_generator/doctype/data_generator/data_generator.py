@@ -92,6 +92,7 @@ class DataGenerator(Document):
 		frappe.db.commit()
 
 
+	@frappe.whitelist()
 	def make_100_sales_invoice(self):
 		import datetime
 		import random

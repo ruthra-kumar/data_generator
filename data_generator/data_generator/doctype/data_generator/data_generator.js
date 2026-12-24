@@ -10,5 +10,13 @@ frappe.ui.form.on("Data Generator", {
 		    callback: function(r) { }
 		});
 	    });
+	    frm.add_custom_button(__("Make 100 Sales Invoice"), () => {
+		frappe.call({
+		    method: "make_100_sales_invoice",
+		    doc: frm.doc,
+		    callback: function(r) { }
+		});
+	    });
+
 	},
 });
